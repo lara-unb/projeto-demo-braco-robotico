@@ -70,6 +70,7 @@ class Braco:
             time.sleep(intervalo)
 
     def posicao_inicial(self):
+        """Leva o braço à posição inicial, com a garra aberta."""
         self.mover({"base": 90, "ombro": 90, "cotovelo": 90, "garra": 30})
 
 
