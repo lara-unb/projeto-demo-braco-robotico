@@ -1,47 +1,71 @@
-# [PREENCHER: nome do projeto]
+# Braço robótico de quatro servos
 
-[PREENCHER: em 2 a 4 frases, o que o projeto faz, para quê e com qual equipamento. Exemplo: "Lê um sensor IMU pela
-USB e publica a orientação num tópico ROS 2, para o controle do triciclo do Projeto EMA."]
+Controle de um braço robótico de quatro servos (base, ombro, cotovelo e garra) em Python. O programa converte o
+ângulo de cada junta em largura de pulso e move as juntas aos poucos, para o braço não dar trancos. Roda no modo
+simulado, sem hardware, ou numa Raspberry Pi com a placa PCA9685.
 
 | | |
 |---|---|
-| **Contexto no LARA** | [PREENCHER: projeto, linha de pesquisa ou disciplina a que pertence] |
-| **Responsável** | [PREENCHER: nome e contato de quem responde pelo repositório] |
-| **Situação** | [PREENCHER: ativo, concluído ou arquivado] |
-| **Trabalho relacionado** | [PREENCHER: TCC, dissertação, tese ou artigo, com link; ou "nenhum"] |
+| **Contexto no LARA** | Demonstração do modelo de repositório do laboratório |
+| **Responsável** | Genilson Silva de Araújo Júnior ([GitHub](https://github.com/GenilsonJrs)) |
+| **Situação** | ativo |
+| **Trabalho relacionado** | nenhum |
 
 ## Equipe
 
-[PREENCHER: os membros do projeto numa tabela com nome, papel e um link clicável para o GitHub ou o Lattes de cada
-um.]
+| Nome | Papel | Contato |
+|---|---|---|
+| Genilson Silva de Araújo Júnior | Desenvolvimento | [GitHub](https://github.com/GenilsonJrs) |
 
 ## Como instalar
 
-[PREENCHER: o que instalar e os comandos, num bloco de código, para quem começa num computador limpo. Diga em que
-sistema funciona (Windows, Linux).]
+Funciona no Windows e no Linux, com Python 3.10 ou mais novo. No modo simulado não há nada a instalar além do Python.
+
+```bash
+git clone https://github.com/lara-unb/projeto-demo-braco-robotico.git
+cd projeto-demo-braco-robotico
+```
 
 ## Como rodar
 
-[PREENCHER: o comando para executar, num bloco de código, e o que aparece quando funciona.]
+```bash
+python braco.py
+```
+
+Quando funciona, aparece na tela o pulso enviado a cada junta, passo a passo:
+
+```
+base      canal 0    90.0 graus   1500.0 us
+ombro     canal 1    90.0 graus   1500.0 us
+```
 
 ## Demonstração
 
-[PREENCHER: o projeto funcionando, com a data: foto da montagem, GIF, vídeo curto, gráfico de resultado ou a saída
-real de um comando. Guarde as imagens em docs/midia/ e vídeos longos no YouTube, com o link aqui.]
+Saída real do comando `python braco.py` no modo simulado (15/12/2026): as quatro juntas vão à posição inicial e
+depois a base gira para 45 graus enquanto o ombro sobe para 120.
 
 ## Estrutura
 
-[PREENCHER: uma tabela com uma linha por pasta ou arquivo principal e o que tem nele.]
+| Arquivo | O que tem |
+|---|---|
+| `braco.py` | conversão de ângulo em pulso e o movimento suave das juntas |
 
 ## Hardware e interfaces
 
-[PREENCHER: uma tabela com os equipamentos, conexões, pinagem, portas e tópicos ROS que o projeto usa; ou "não usa
-hardware".]
+| Peça | Ligação |
+|---|---|
+| Raspberry Pi | I²C: `SDA → GPIO2`, `SCL → GPIO3` |
+| PCA9685 | servos nos canais 0 (base), 1 (ombro), 2 (cotovelo) e 3 (garra) |
+| Servos | 3× MG996R e 1× SG90, com fonte de 5 V separada |
 
 ## Ambiente testado
 
-[PREENCHER: uma tabela com o sistema operacional, a versão do Python, do ROS, da placa e do firmware (ou "não usa") e
-a data e quem testou por último. Se usar ROS 1 ou Python 2, diga por quê: é permitido, mas precisa estar escrito.]
+| Item | Versão |
+|---|---|
+| Sistema | Windows 11 |
+| Python | 3.13 |
+| ROS | não usa |
+| Último teste | 15/12/2026, Genilson |
 
 ## Como contribuir
 
@@ -50,9 +74,7 @@ juntar na `main`, confira o [checklist](https://github.com/lara-unb/.github/blob
 
 ## Como citar
 
-Use o botão **Cite this repository** (arquivo `CITATION.cff`). Para ter um DOI, ligue o repositório ao
-[Zenodo](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content): cada
-*release* vira uma versão arquivada e citável, que continua existindo mesmo se o repositório mudar de lugar.
+Use o botão **Cite this repository** (arquivo `CITATION.cff`).
 
 ## Licença
 
